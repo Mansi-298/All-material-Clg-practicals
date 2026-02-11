@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Up</title>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+  <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyAyMThG8cX71YeQeUG0y1tQJwxE7fJTBxY",
+  authDomain: "fir-project-1-30315.firebaseapp.com",
+  projectId: "fir-project-1-30315",
+  storageBucket: "fir-project-1-30315.firebasestorage.app",
+  messagingSenderId: "966201092453",
+  appId: "1:966201092453:web:aa615cb912b1ffd368198c",
+  measurementId: "G-VB88SEK8NC"
+};
+    firebase.initializeApp(firebaseConfig);
+
+    async function signUp() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+        alert("Signup successful!");
+
+        const idToken = await userCredential.user.getIdToken();
+        await fetch('/store_user', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken })
+        });
+
+      } catch (error) {
+        alert("Error: " + error.message);
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Sign Up</h2>
+  <input id="email" type="email" placeholder="Email" />
+  <input id="password" type="password" placeholder="Password" />
+  <button onclick="signUp()">Sign Up</button>
+</body>
+</html>

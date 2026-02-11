@@ -1,0 +1,129 @@
+
+C:\Users\waghm>mongosh
+
+test> use company
+switched to db company
+company> db.collections
+company.collections
+company> show collections
+customer
+employee
+company> db.student.insertMany([
+... {"name" : "Midhu", "subject" : "science", "marks" : 68 },
+... {"name" : "Midhu", "subject" : "maths", "marks" : 98 },
+... {"name" : "Midhu", "subject" : "sports", "marks" : 77 },
+... {"name" : "Akhil", "subject" : "science", "marks" : 67 },
+... {"name" : "Akhil", "subject" : "maths", "marks" : 87 },
+... {"name" : "Akhil", "subject" : "sports", "marks" : 89 },
+... {"name" : "Anish", "subject" : "science", "marks" : 67 },
+... {"name" : "Anish", "subject" : "maths", "marks" : 78 },
+... {"name" : "Anish", "subject" : "sports", "marks" : 90 },])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('66fd4e2c24a16f10cd228fb5'),
+    '1': ObjectId('66fd4e2c24a16f10cd228fb6'),
+    '2': ObjectId('66fd4e2c24a16f10cd228fb7'),
+    '3': ObjectId('66fd4e2c24a16f10cd228fb8'),
+    '4': ObjectId('66fd4e2c24a16f10cd228fb9'),
+    '5': ObjectId('66fd4e2c24a16f10cd228fba'),
+    '6': ObjectId('66fd4e2c24a16f10cd228fbb'),
+    '7': ObjectId('66fd4e2c24a16f10cd228fbc'),
+    '8': ObjectId('66fd4e2c24a16f10cd228fbd')
+  }
+}
+company> db.student.find()
+[
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fb5'),
+    name: 'Midhu',
+    subject: 'science',
+    marks: 68
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fb6'),
+    name: 'Midhu',
+    subject: 'maths',
+    marks: 98
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fb7'),
+    name: 'Midhu',
+    subject: 'sports',
+    marks: 77
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fb8'),
+    name: 'Akhil',
+    subject: 'science',
+    marks: 67
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fb9'),
+    name: 'Akhil',
+    subject: 'maths',
+    marks: 87
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fba'),
+    name: 'Akhil',
+    subject: 'sports',
+    marks: 89
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fbb'),
+    name: 'Anish',
+    subject: 'science',
+    marks: 67
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fbc'),
+    name: 'Anish',
+    subject: 'maths',
+    marks: 78
+  },
+  {
+    _id: ObjectId('66fd4e2c24a16f10cd228fbd'),
+    name: 'Anish',
+    subject: 'sports',
+    marks: 90
+  }
+]
+
+company> var map = function(){ emit(this.name, this.marks)};
+
+company> var reduce = function(name,marks){ return Array.avg(marks);};
+
+company> db.student.mapReduce(map, reduce, { out: "ResultSample"});
+{ result: 'ResultSample', ok: 1 }
+company> db.ResultSample.find()
+[
+  { _id: 'Midhu', value: 81 },
+  { _id: 'Anish', value: 78.33333333333333 },
+  { _id: 'Akhil', value: 81 }
+]
+company> var reduce = function(name,marks){ return Array.sum(marks);};
+
+company> db.student.mapReduce(map, reduce, { out: "ResultSample1" });
+{ result: 'ResultSample1', ok: 1 }
+company> db.ResultSample2.find()
+
+company> db.ResultSample1.find()
+[
+  { _id: 'Akhil', value: 243 },
+  { _id: 'Midhu', value: 243 },
+  { _id: 'Anish', value: 235 }
+]
+company> var map = function(){ emit(this.subject, this.marks)};
+
+company> var reduce = function(subject,marks){ return Array.sum(marks);};
+
+company> db.student.mapReduce(map, reduce, { out: "ResultSample2" });
+{ result: 'ResultSample2', ok: 1 }
+company> db.ResultSample2.find()
+[
+  { _id: 'maths', value: 263 },
+  { _id: 'science', value: 202 },
+  { _id: 'sports', value: 256 }
+]
+company>

@@ -1,0 +1,124 @@
+
+----------------------------------------------------------------------------
+Problem Statement
+Implement aggregation with customer collection using MongoDB.
+----------------------------------------------------------------------------
+
+C:\Users\waghm>mongosh
+
+test> use company
+switched to db company
+
+company> db.customer.insertMany([
+... {"custID" : "A123", "Amount" : 500, "status" :
+... "A" },
+... {"custID" : "A123", "Amount" : 250, "status" :
+... "A" },
+... {"custID" : "B212", "Amount" : 200, "status" :
+... "A" },
+... {"custID" : "A123", "Amount" : 300, "status" :
+... "D" }])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('66fd42c0352b645386228fb5'),
+    '1': ObjectId('66fd42c0352b645386228fb6'),
+    '2': ObjectId('66fd42c0352b645386228fb7'),
+    '3': ObjectId('66fd42c0352b645386228fb8')
+  }
+}
+company> db.customer.find()
+[
+  {
+    _id: ObjectId('66fd42c0352b645386228fb5'),
+    custID: 'A123',
+    Amount: 500,
+    status: 'A'
+  },
+  {
+    _id: ObjectId('66fd42c0352b645386228fb6'),
+    custID: 'A123',
+    Amount: 250,
+    status: 'A'
+  },
+  {
+    _id: ObjectId('66fd42c0352b645386228fb7'),
+    custID: 'B212',
+    Amount: 200,
+    status: 'A'
+  },
+  {
+    _id: ObjectId('66fd42c0352b645386228fb8'),
+    custID: 'A123',
+    Amount: 300,
+    status: 'D'
+  }
+]
+
+---------------------------------------------------------
+a) Find the total amount of each customer.
+---------------------------------------------------------
+
+company> db.customer.aggregate([
+... { $group: { _id: "$custID", totalAmt: { $sum: "$Amount"}}}
+... ])
+[ { _id: 'B212', totalAmt: 200 }, { _id: 'A123', totalAmt: 1050 } ]
+
+----------------------------------------------------------
+Find the total amount of each customer whose status is A.
+----------------------------------------------------------
+
+company> db.customer.aggregate([
+... { $match: {'status':'A'}},
+... { $group: { _id: "$custID", totalAmt: { $sum: "$Amount"}}}
+... ])
+[ { _id: 'B212', totalAmt: 200 }, { _id: 'A123', totalAmt: 750 } ]
+
+-------------------------------------------------------------
+Find the minimum total amount of each customer whose Status is A.
+--------------------------------------------------------------
+
+company> db.customer.aggregate([ { $match: { 'status': 'A' } }, { $group: { _id: "$custID", minAmt: { $min: "$Amount" } } }] )
+[ { _id: 'B212', minAmt: 200 }, { _id: 'A123', minAmt: 250 } ]
+
+---------------------------------------------------------------
+Find the maximum total amount of each customer whose Status is A.
+----------------------------------------------------------------
+
+company> db.customer.aggregate([ { $match: { 'status': 'A' } }, { $group: { _id: "$custID", maxAmt: { $max: "$Amount" } } }] )
+[ { _id: 'A123', maxAmt: 500 }, { _id: 'B212', maxAmt: 200 } ]
+
+----------------------------------------------------------------
+Find the average total amount of each customer whose Status is A.
+----------------------------------------------------------------
+
+company> db.customer.aggregate([ { $match: { 'status': 'A' } }, { $group: { _id: "$custID", avgAmt: { $avg: "$Amount" } } }] )
+[ { _id: 'A123', avgAmt: 375 }, { _id: 'B212', avgAmt: 200 } ]
+
+--------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------
+Create index on custID.
+------------------------------------------------------------------
+
+company> db.customer.createIndex({"custID":1})
+custID_1
+
+------------------------------------------------------------------
+Execute getIndexes.
+------------------------------------------------------------------
+
+company> db.customer.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { custID: 1 }, name: 'custID_1' }
+]
+
+-----------------------------------------------------------------
+Drop the index created.
+----------------------------------------------------------------
+company> db.customer.dropIndex({'custID':1})
+{ nIndexesWas: 2, ok: 1 }
+
+company> db.customer.getIndexes()
+[ { v: 2, key: { _id: 1 }, name: '_id_' } ]

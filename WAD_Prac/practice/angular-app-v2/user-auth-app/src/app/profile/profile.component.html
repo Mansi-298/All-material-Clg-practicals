@@ -1,0 +1,16 @@
+<div class="card">
+    <div class="card-header">
+      <h2>User Profile</h2>
+    </div>
+    <div class="card-body" *ngIf="user">
+      <div class="mb-3">
+        <h4>Personal Information</h4>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-danger" (click)="logout()">Logout</button>
+        <button class="btn btn-secondary" routerLink="/home">Back to Home</button>
+      </div>
+    </div>
+  </div>

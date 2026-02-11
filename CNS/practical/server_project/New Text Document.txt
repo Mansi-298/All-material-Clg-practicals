@@ -1,0 +1,143 @@
+ What is RSA Digital Signature?
+A digital signature ensures:
+
+Authentication (Who sent it?)
+
+Integrity (Was it changed?)
+
+Non-repudiation (Sender cannot deny they sent it)
+
+RSA is an asymmetric cryptographic algorithm that uses two keys:
+
+Private Key – kept secret (used to sign or decrypt)
+
+Public Key – shared openly (used to verify or encrypt)
+
+In digital signatures:
+
+Sender signs a message using their private key.
+
+Receiver verifies it using sender’s public key.
+
+🧱 Structure of This Project
+We implemented 3 major Python scripts and a key generator:
+
+keygen.py – Generates RSA key pair (public & private)
+
+server_RSA.py – Acts as sender (signs & sends data)
+
+client_RSA.py – Acts as receiver (verifies sender’s signature)
+
+digitaltrial.py – Demonstrates basic signature and verification for learning
+
+📦 Let’s walk through each part:
+🔑 1. keygen.py – Create RSA Key Pair
+python
+Copy
+Edit
+from Crypto.PublicKey import RSA
+
+key = RSA.generate(2048)  # Generate 2048-bit key
+private_key = key.export_key()
+open("private.pem", "wb").write(private_key)  # Save private key
+
+public_key = key.publickey().export_key()
+open("receiver.pem", "wb").write(public_key)  # Save public key
+private.pem – used by client to decrypt & verify
+
+receiver.pem – used by server to encrypt data for the client
+
+🖥️ 2. server_RSA.py – Sender/Server Code
+What it does:
+Creates a hash of a message (hello)
+
+Appends the hash to the message (like: message$$$$$hash)
+
+Encrypts it using the client's public key
+
+Sends it to the client over a socket
+
+Key parts:
+python
+Copy
+Edit
+message = "hello"
+hasher = hashlib.sha256()
+hasher.update(message.encode())
+finalmessage = message + "$$$$$" + hasher.hexdigest()
+
+recipient_key = RSA.import_key(open("receiver.pem").read())
+cipher_rsa = PKCS1_OAEP.new(recipient_key)
+ciphertext = cipher_rsa.encrypt(finalmessage.encode("utf-8"))
+It saves and sends ciphertext over the network.
+
+📲 3. client_RSA.py – Receiver/Client Code
+What it does:
+Connects to server
+
+Receives encrypted message
+
+Decrypts it using its private key
+
+Splits message$$$$$hash
+
+Hashes received message again
+
+Compares both hashes
+
+If they match → Message is authentic ✅
+
+Key parts:
+python
+Copy
+Edit
+recipient_key = RSA.import_key(open("private.pem").read())
+cipher_rsa = PKCS1_OAEP.new(recipient_key)
+decryption = cipher_rsa.decrypt(ciphertext)
+Then it checks integrity:
+
+python
+Copy
+Edit
+prehash = str(decryption).split("$$$$$")
+# hashval is original hash, message is original message
+hasher.update(message.encode())
+if(hasher.hexdigest() == hashval):
+    print("The message is safe")
+else:
+    print("Do not trust me")
+🧪 4. digitaltrial.py – Trial Script (Bonus)
+This one was used just to test and visualize what a signature looks like, and how to encrypt/decrypt a hash.
+
+in bunutu
+code
+
+client_RSA.py
+
+import socket
+import hashlib
+from Crypto.PublicKey import RSA
+from Crypto.Cipher import PKCS1_OAEP
+
+socket_obj = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+socket_obj.connect(("192.168.187.118", 1024))
+
+ciphertext = socket_obj.recv(1024)
+
+private_key = RSA.import_key(open("private.pem").read())
+cipher_rsa = PKCS1_OAEP.new(private_key)
+decrypted = cipher_rsa.decrypt(ciphertext).decode()
+
+msg, hash_val = decrypted.split("$$$$$")
+hasher = hashlib.sha256()
+hasher.update(msg.encode())
+
+if hasher.hexdigest() == hash_val:
+    print("✅ Message verified:", msg)
+else:
+    print("❌ Message integrity failed!")
+
+socket_obj.send("connection acknowledged".encode("utf-8"))
+socket_obj.close()
+
+

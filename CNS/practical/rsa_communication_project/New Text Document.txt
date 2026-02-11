@@ -1,0 +1,152 @@
+What is the RSA Cryptosystem?
+RSA is a public-key encryption algorithm. It uses a pair of keys:
+
+🔐 Private Key (kept secret)
+
+🔓 Public Key (shared with others)
+
+How it works:
+The sender encrypts a message with the receiver’s public key.
+
+Only the receiver can decrypt it with their private key.
+
+This ensures that only the intended receiver can read the message.
+
+🧱 Project Breakdown
+You implemented this in 3 main parts:
+
+🔑 Key generation – create public/private keys
+
+🖥️ Server (sender) – encrypts and sends message
+
+📲 Client (receiver) – receives and decrypts the message
+
+📦 1. keygen.py – Key Generation
+This script generates the RSA key pair:
+
+python
+Copy
+Edit
+from Crypto.PublicKey import RSA
+
+key = RSA.generate(2048)
+private_key = key.export_key()
+open("private.pem", "wb").write(private_key)  # Save private key
+
+public_key = key.publickey().export_key()
+open("receiver.pem", "wb").write(public_key)  # Save public key
+What it does:
+Creates a 2048-bit RSA key pair
+
+Saves:
+
+private.pem → private key (used to decrypt)
+
+receiver.pem → public key (used to encrypt)
+
+🖥️ 2. server_RSA.py – The Server (Sender)
+This script:
+
+Loads the client’s public key
+
+Encrypts the message using it
+
+Sends the encrypted message to the client over a socket
+
+Important Code Snippets:
+a) Hashing the message
+python
+Copy
+Edit
+message = "hello"
+hasher = hashlib.sha256()
+hasher.update(message.encode())
+hashval = hasher.hexdigest()
+finalmessage = message + "$$$$$" + hashval
+Why hash? To ensure integrity – so the client can verify the message wasn’t changed.
+
+b) Encrypting the message using public key
+python
+Copy
+Edit
+recipient_key = RSA.import_key(open("receiver.pem").read())
+cipher_rsa = PKCS1_OAEP.new(recipient_key)
+ciphertext = cipher_rsa.encrypt(finalmessage.encode("utf-8"))
+Only the person with the matching private key can decrypt this.
+
+c) Sending the message
+python
+Copy
+Edit
+client, address = server_socket.accept()
+client.send(ciphertext)
+📲 3. client_RSA.py – The Client (Receiver)
+This script:
+
+Listens to the server
+
+Decrypts the message using its private key
+
+Verifies the hash to ensure authenticity and integrity
+
+Important Code Snippets:
+a) Decrypt with private key
+python
+Copy
+Edit
+recipient_key = RSA.import_key(open("private.pem").read())
+cipher_rsa = PKCS1_OAEP.new(recipient_key)
+decryption = cipher_rsa.decrypt(ciphertext)
+b) Split message and hash
+python
+Copy
+Edit
+prehash = str(decryption).split("$$$$$")
+message = prehash[0]
+hashval = prehash[1]
+c) Recalculate and verify hash
+python
+Copy
+Edit
+hasher.update(message.encode())
+if hasher.hexdigest() == hashval:
+    print("The message is safe")
+else:
+    print("Message was tampered!")
+✅ If hashes match, the message is untampered and authentic.
+
+🧪 What Actually Happens?
+Here’s the complete flow:
+
+vbnet
+Copy
+Edit
+  [keygen.py]
+        ↓
+   Generate RSA Keys
+        ↓
+Save private.pem & receiver.pem
+
+-------------------------------
+
+  [server_RSA.py]
+        ↓
+Reads receiver.pem (client's public key)
+        ↓
+Encrypts message + hash
+        ↓
+Sends encrypted message via socket
+
+-------------------------------
+
+  [client_RSA.py]
+        ↓
+Connects to server
+        ↓
+Receives encrypted message
+        ↓
+Decrypts using private.pem
+        ↓
+Verifies message hash
+        ↓
+Prints whether message is valid

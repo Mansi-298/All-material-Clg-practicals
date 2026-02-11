@@ -1,0 +1,185 @@
+Step 1: Setting up the Project Files on Both PCs
+On PC1 (Windows):
+Create a folder to store the files (e.g., SecureMessaging).
+
+Download or create the following three Python files in that folder:
+
+server.py
+
+client.py
+
+crypto_utils.py
+
+Install Python (if not installed):
+
+Download from Python.org and install it.
+
+After installation, open the Command Prompt and check Python installation:
+
+bash
+Copy
+Edit
+python --version
+Install required package (pycryptodome): Open Command Prompt (as Administrator) and run:
+
+bash
+Copy
+Edit
+pip install pycryptodome
+On PC2 (Ubuntu on VirtualBox):
+Create a folder for your project (e.g., SecureMessaging).
+
+Copy the same three files (server.py, client.py, and crypto_utils.py) to this folder.
+
+Install Python (if not installed): Open Terminal and check for Python:
+
+bash
+Copy
+Edit
+python3 --version
+If not installed, install it by running:
+
+bash
+Copy
+Edit
+sudo apt update
+sudo apt install python3 python3-pip
+Install required package (pycryptodome): In the terminal, run:
+
+bash
+Copy
+Edit
+pip3 install pycryptodome
+Step 2: Finding IP Addresses
+Find PC1's (Windows) IP Address:
+
+Open Command Prompt on PC1 (Windows) and run:
+
+bash
+Copy
+Edit
+ipconfig
+Find the IPv4 Address under your active network adapter (e.g., 192.168.x.x).
+
+Find PC2's (Ubuntu) IP Address:
+
+Open Terminal on PC2 (Ubuntu) and run:
+
+bash
+Copy
+Edit
+ip a
+Look for the inet address (e.g., 192.168.x.x).
+
+Ensure that both PCs are connected to the same network (e.g., the same Wi-Fi network or Bridged Network mode in VirtualBox).
+
+Step 3: Running the Server on PC1 (Windows)
+Open Command Prompt on PC1.
+
+Navigate to the folder where the files are stored:
+
+bash
+Copy
+Edit
+cd path\to\SecureMessaging
+Run the server script:
+
+bash
+Copy
+Edit
+python server.py
+The server will be waiting for connections from the client.
+
+Step 4: Running the Client on PC2 (Ubuntu)
+Open Terminal on PC2 (Ubuntu).
+
+Navigate to the folder where the files are stored:
+
+bash
+Copy
+Edit
+cd path/to/SecureMessaging
+Run the client script:
+
+bash
+Copy
+Edit
+python3 client.py
+Enter PC1's IP address when prompted. For example, if PC1's IP address is 192.168.x.x, input that into the client script.
+
+Step 5: Debugging and Verifying
+Once you run both the client and server, the client will send an encrypted message using DES after securely exchanging the key using Diffie-Hellman.
+
+The server will decrypt the message and print it.
+
+Expected Output:
+On PC1 (Server):
+bash
+Copy
+Edit
+Server is listening...
+Connected to: ('192.168.x.x', 56789)  # PC2 IP
+Decrypted message from client: Hello Server!
+On PC2 (Client):
+bash
+Copy
+Edit
+Enter server IP address: 192.168.x.x  # Enter PC1's IP
+Enter your message: Hello Server!
+
+
+The client connects to the server using the IP address of the server.
+
+Both run Diffie-Hellman to generate a shared secret key.
+
+This key is then used for DES encryption.
+
+The client encrypts a message using DES and sends it.
+
+The server decrypts it and displays it.
+
+DES (Data Encryption Standard)
+DES is a symmetric encryption algorithm.
+
+Symmetric = Same key is used for encryption and decryption.
+
+DES works on 64-bit blocks and uses a 56-bit key.
+
+We use DES to encrypt the message before sending it and decrypt it on the server side using the same key.
+
+🔑 Think of DES like a lockbox — both the sender and receiver must use the same key to lock and unlock the box.
+
+🔐 2. Diffie-Hellman Key Exchange
+This is a way for two parties to securely agree on a shared secret key over an insecure network.
+
+Even if someone is eavesdropping, they cannot compute the shared key.
+
+It uses mathematics with large prime numbers and mod operations.
+
+🤝 This key is then used as the DES key for encrypting/decrypting the message.
+
+👥 3. Client-Server Architecture
+Server: A program that runs continuously and waits for incoming connections.
+
+Client: A program that initiates a connection, sends a message, and gets a response.
+
+We used TCP sockets in Python to establish the communication channel.
+
+🔁 Overall Flow Recap:
+plaintext
+Copy
+Edit
+[CLIENT]
+1. Generate private/public keys using Diffie-Hellman.
+2. Send public key to server.
+3. Receive server's public key.
+4. Calculate shared secret key.
+5. Encrypt message using DES with that key.
+6. Send encrypted message to server.
+
+[SERVER]
+1. Receive public key from client.
+2. Generate private/public keys.
+3. Send its public key to client.
+4. Calculate shared secret key.
+5. Receive and decrypt the message using DES.

@@ -1,0 +1,11 @@
+StudentID;Name;Age;Gender;Department;CGPA;
+101;Mansi Wagh;20;Female;Computer Engineering;9.1;
+102;Jayesh Patil;21;Male;Information Technology;8.7;
+103;Gaurav Masand;22;Male;Computer Engineering;9.3;
+104;Kalpesh Sananse;20;Male;Mechanical Engineering;7.8;
+105;Ankita Sharma;21;Female;Electronics Engineering;8.5;
+106;Rahul Mehta;22;Male;Civil Engineering;7.4;
+107;Priya Deshmukh;20;Female;Computer Engineering;8.9;
+108;Neha Joshi;21;Female;Information Technology;9.0;
+109;Rohan Verma;22;Male;Electrical Engineering;8.1;
+110;Simran Kaur;20;Female;Computer Engineering;9.2;

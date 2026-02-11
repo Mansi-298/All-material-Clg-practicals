@@ -1,0 +1,1020 @@
+
+-------------------------------------------------------------------------
+Problem Statement
+
+Create employee collection in company database and insert at least 10 employee information in
+employee collection containing eid,ename,disignation,hiredate,salary,hobbies and department.
+
+--------------------------------------------------------------------------
+C:\Users\waghm>mongosh
+
+test> use company
+switched to db company
+company> db.employee.find().pretty()
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb7'),
+    eid: 3,
+    ename: 'Charlie Adams',
+    designation: 'Manager',
+    hiredate: ISODate('2019-10-01T00:00:00.000Z'),
+    salary: 25000,
+    hobbies: [ 'traveling', 'music' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb8'),
+    eid: 4,
+    ename: 'David Clark',
+    designation: 'Analyst',
+    hiredate: ISODate('2022-02-20T00:00:00.000Z'),
+    salary: 18000,
+    hobbies: [ 'painting', 'cycling' ],
+    department: 'Finance'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer',
+    hiredate: ISODate('2021-12-01T00:00:00.000Z'),
+    salary: 22000,
+    hobbies: [ 'gaming', 'reading' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst',
+    hiredate: ISODate('2020-09-15T00:00:00.000Z'),
+    salary: 20000,
+    hobbies: [ 'reading', 'yoga' ],
+    department: 'Data Science'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbc'),
+    eid: 8,
+    ename: 'Helen Lee',
+    designation: 'HR Manager',
+    hiredate: ISODate('2018-05-10T00:00:00.000Z'),
+    salary: 24000,
+    hobbies: [ 'gardening', 'painting' ],
+    department: 'HR'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbe'),
+    eid: 10,
+    ename: 'John Miller',
+    designation: 'Production Manager',
+    hiredate: ISODate('2020-12-18T00:00:00.000Z'),
+    salary: 16000,
+    hobbies: [ 'drawing', 'fishing' ],
+    department: 'Production'
+  }
+]
+
+---------------------------------------------------------------------
+List the names of analysts and salesmen.
+---------------------------------------------------------------------
+
+company> db.employee.find({$or: [{designation: 'Salesman'}, {designation: 'Analyst'}]})
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb8'),
+    eid: 4,
+    ename: 'David Clark',
+    designation: 'Analyst',
+    hiredate: ISODate('2022-02-20T00:00:00.000Z'),
+    salary: 18000,
+    hobbies: [ 'painting', 'cycling' ],
+    department: 'Finance'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst',
+    hiredate: ISODate('2020-09-15T00:00:00.000Z'),
+    salary: 20000,
+    hobbies: [ 'reading', 'yoga' ],
+    department: 'Data Science'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  }
+]
+
+-----------------------------------------------------------
+List the eid,ename and salary from employee collection.
+-----------------------------------------------------------
+
+company> db.employee.find(
+... {},
+... {eid:1, ename:1, salary:1, _id:0}
+... );
+[
+  { eid: 1, ename: 'Alice Smith', salary: 15000 },
+  { eid: 2, ename: 'Bob Johnson', salary: 12000 },
+  { eid: 3, ename: 'Charlie Adams', salary: 25000 },
+  { eid: 4, ename: 'David Clark', salary: 18000 },
+  { eid: 5, ename: 'Eva Davis', salary: 14000 },
+  { eid: 6, ename: 'Frank Brown', salary: 22000 },
+  { eid: 7, ename: 'Grace Wilson', salary: 20000 },
+  { eid: 8, ename: 'Helen Lee', salary: 24000 },
+  { eid: 9, ename: 'Ivy Taylor', salary: 13000 },
+  { eid: 10, ename: 'John Miller', salary: 16000 }
+]
+
+company> db.employee.updateOne( { ename: 'David Clark' }, {$set: {designation: 'Manager'}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company> db.employee.find().pretty()
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb7'),
+    eid: 3,
+    ename: 'Charlie Adams',
+    designation: 'Manager',
+    hiredate: ISODate('2019-10-01T00:00:00.000Z'),
+    salary: 25000,
+    hobbies: [ 'traveling', 'music' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb8'),
+    eid: 4,
+    ename: 'David Clark',
+    designation: 'Manager',
+    hiredate: ISODate('2022-02-20T00:00:00.000Z'),
+    salary: 18000,
+    hobbies: [ 'painting', 'cycling' ],
+    department: 'Finance'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer',
+    hiredate: ISODate('2021-12-01T00:00:00.000Z'),
+    salary: 22000,
+    hobbies: [ 'gaming', 'reading' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst',
+    hiredate: ISODate('2020-09-15T00:00:00.000Z'),
+    salary: 20000,
+    hobbies: [ 'reading', 'yoga' ],
+    department: 'Data Science'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbc'),
+    eid: 8,
+    ename: 'Helen Lee',
+    designation: 'HR Manager',
+    hiredate: ISODate('2018-05-10T00:00:00.000Z'),
+    salary: 24000,
+    hobbies: [ 'gardening', 'painting' ],
+    department: 'HR'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbe'),
+    eid: 10,
+    ename: 'John Miller',
+    designation: 'Production Manager',
+    hiredate: ISODate('2020-12-18T00:00:00.000Z'),
+    salary: 16000,
+    hobbies: [ 'drawing', 'fishing' ],
+    department: 'Production'
+  }
+]
+company> db.employee.updateOne( { ename: 'Helen Lee' }, {$set: {designation: 'Manager'}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company> db.employee.updateOne( { ename: 'John Miller' }, {$set: {designation: 'Manager'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company> db.employee.find().pretty()
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb7'),
+    eid: 3,
+    ename: 'Charlie Adams',
+    designation: 'Manager',
+    hiredate: ISODate('2019-10-01T00:00:00.000Z'),
+    salary: 25000,
+    hobbies: [ 'traveling', 'music' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb8'),
+    eid: 4,
+    ename: 'David Clark',
+    designation: 'Manager',
+    hiredate: ISODate('2022-02-20T00:00:00.000Z'),
+    salary: 18000,
+    hobbies: [ 'painting', 'cycling' ],
+    department: 'Finance'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer',
+    hiredate: ISODate('2021-12-01T00:00:00.000Z'),
+    salary: 22000,
+    hobbies: [ 'gaming', 'reading' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst',
+    hiredate: ISODate('2020-09-15T00:00:00.000Z'),
+    salary: 20000,
+    hobbies: [ 'reading', 'yoga' ],
+    department: 'Data Science'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbc'),
+    eid: 8,
+    ename: 'Helen Lee',
+    designation: 'Manager',
+    hiredate: ISODate('2018-05-10T00:00:00.000Z'),
+    salary: 24000,
+    hobbies: [ 'gardening', 'painting' ],
+    department: 'HR'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbe'),
+    eid: 10,
+    ename: 'John Miller',
+    designation: 'Manager',
+    hiredate: ISODate('2020-12-18T00:00:00.000Z'),
+    salary: 16000,
+    hobbies: [ 'drawing', 'fishing' ],
+    department: 'Production'
+  }
+]
+
+----------------------------------------------------------------
+List names of employees who are not managers.
+----------------------------------------------------------------
+
+company> db.employee.find( { designation: { $ne: 'Manager' } })
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer',
+    hiredate: ISODate('2021-12-01T00:00:00.000Z'),
+    salary: 22000,
+    hobbies: [ 'gaming', 'reading' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst',
+    hiredate: ISODate('2020-09-15T00:00:00.000Z'),
+    salary: 20000,
+    hobbies: [ 'reading', 'yoga' ],
+    department: 'Data Science'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  }
+]
+company> db.employee.find( { designation: { $ne: 'Manager' } },
+... {eid:1, ename:1, designation:1})
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman'
+  }
+]
+---------------------------------------------------------------------
+List the names of employees whose employee numbers are 1,3,7,9.
+---------------------------------------------------------------------
+
+company> db.employee.find({ designation: { $eq: 'Manager' } }, { eid: 1, ename: 1, designation: 1 , _id:0})
+[
+  { eid: 3, ename: 'Charlie Adams', designation: 'Manager' },
+  { eid: 4, ename: 'David Clark', designation: 'Manager' },
+  { eid: 8, ename: 'Helen Lee', designation: 'Manager' },
+  { eid: 10, ename: 'John Miller', designation: 'Manager' }
+]
+company> db.employee.find({$or: [{eid:1}, {eid:3}, {eid:7}, {eid:9}]},
+... {ename:1,_id:0})
+[
+  { ename: 'Alice Smith' },
+  { ename: 'Charlie Adams' },
+  { ename: 'Grace Wilson' },
+  { ename: 'Ivy Taylor' }
+]
+company> db.employee.find({ $or: [{ eid: 1 }, { eid: 3 }, { eid: 7 }, { eid: 9 }] }, { eid:1,ename: 1, _id: 0 })
+[
+  { eid: 1, ename: 'Alice Smith' },
+  { eid: 3, ename: 'Charlie Adams' },
+  { eid: 7, ename: 'Grace Wilson' },
+  { eid: 9, ename: 'Ivy Taylor' }
+]
+
+--------------------------------------------------------------------------------------
+List the names of all employees those having reading as a secound hobby.
+---------------------------------------------------------------------------------------
+
+company> db.employee.find( { 'hobbies.1': 'reading' }, { ename: 1, hobbies: 1, _id: 0 
+}).comment("List the names of all employees those having reading as a secound hobby.")
+[
+  { ename: 'Bob Johnson', hobbies: [ 'swimming', 'reading' ] },
+  { ename: 'Frank Brown', hobbies: [ 'gaming', 'reading' ] },
+  { ename: 'Ivy Taylor', hobbies: [ 'photography', 'reading' ] }
+]
+
+company> db.employee.find().pretty()
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb7'),
+    eid: 3,
+    ename: 'Charlie Adams',
+    designation: 'Manager',
+    hiredate: ISODate('2019-10-01T00:00:00.000Z'),
+    salary: 25000,
+    hobbies: [ 'traveling', 'music' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb8'),
+    eid: 4,
+    ename: 'David Clark',
+    designation: 'Manager',
+    hiredate: ISODate('2022-02-20T00:00:00.000Z'),
+    salary: 18000,
+    hobbies: [ 'painting', 'cycling' ],
+    department: 'Finance'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer',
+    hiredate: ISODate('2021-12-01T00:00:00.000Z'),
+    salary: 22000,
+    hobbies: [ 'gaming', 'reading' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbb'),
+    eid: 7,
+    ename: 'Grace Wilson',
+    designation: 'Analyst',
+    hiredate: ISODate('2020-09-15T00:00:00.000Z'),
+    salary: 20000,
+    hobbies: [ 'reading', 'yoga' ],
+    department: 'Data Science'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbc'),
+    eid: 8,
+    ename: 'Helen Lee',
+    designation: 'Manager',
+    hiredate: ISODate('2018-05-10T00:00:00.000Z'),
+    salary: 24000,
+    hobbies: [ 'gardening', 'painting' ],
+    department: 'HR'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbe'),
+    eid: 10,
+    ename: 'John Miller',
+    designation: 'Manager',
+    hiredate: ISODate('2020-12-18T00:00:00.000Z'),
+    salary: 16000,
+    hobbies: [ 'drawing', 'fishing' ],
+    department: 'Production'
+  }
+]
+
+------------------------------------------------------------------
+List employee names for those who have joined between 30 June and 31 Dec 2015.
+-------------------------------------------------------------------
+
+company> db.employee.find(
+...   {
+...     hiredate: {
+...       $gte: new ISODate("2015-06-30T00:00:00Z"), // 30 June 2015
+...       $lte: new ISODate("2015-12-31T23:59:59Z")  // 31 December 2015
+...     }
+...   },
+...   { ename: 1, _id: 0 } // Only return the employee name, exclude _id
+... );
+
+company> db.employee.find(
+...   {
+...     hiredate: {
+...       $gte: new ISODate("2020-06-30T00:00:00Z"),
+...       $lte: new ISODate("2020-12-31T23:59:59Z")
+...     }
+...   },
+...   { ename: 1, _id: 0 } // Only return the employee name, exclude _id
+... );
+[ { ename: 'Grace Wilson' }, { ename: 'John Miller' } ]
+
+-----------------------------------------------------------------
+List the different designations in the company.
+------------------------------------------------------------------
+
+company> db.employee.distinct("designation")
+[ 'Analyst', 'Developer', 'Manager', 'Salesman' ]
+
+
+-------------------------------------------------------------------
+List the eid,ename,salary of all employees whose salary is less than 24000.
+-------------------------------------------------------------------
+
+company> db.employee.find({'salary': {$lt: 24000}}, {eid:1, ename:1, salary:1, _id:0})
+[
+  { eid: 1, ename: 'Alice Smith', salary: 15000 },
+  { eid: 2, ename: 'Bob Johnson', salary: 12000 },
+  { eid: 4, ename: 'David Clark', salary: 18000 },
+  { eid: 5, ename: 'Eva Davis', salary: 14000 },
+  { eid: 6, ename: 'Frank Brown', salary: 22000 },
+  { eid: 7, ename: 'Grace Wilson', salary: 20000 },
+  { eid: 9, ename: 'Ivy Taylor', salary: 13000 },
+  { eid: 10, ename: 'John Miller', salary: 16000 }
+]
+
+-------------------------------------------------------------------------
+List the name and designation of the employee who works in sales department.
+--------------------------------------------------------------------------
+
+company> db.employee.find(
+... { 'department':'Sales' },
+... { ename:1, designation:1, _id:0 }
+... );
+[
+  { ename: 'Alice Smith', designation: 'Analyst' },
+  { ename: 'Bob Johnson', designation: 'Salesman' },
+  { ename: 'Eva Davis', designation: 'Salesman' },
+  { ename: 'Ivy Taylor', designation: 'Salesman' }
+]
+
+---------------------------------------------------------------------------------
+List the all employees whose name start with "A" letter.
+---------------------------------------------------------------------------------
+
+company> db.employee.find(
+... {ename: {$regex : "A"}})
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb7'),
+    eid: 3,
+    ename: 'Charlie Adams',
+    designation: 'Manager',
+    hiredate: ISODate('2019-10-01T00:00:00.000Z'),
+    salary: 25000,
+    hobbies: [ 'traveling', 'music' ],
+    department: 'IT'
+  }
+]
+
+company> db.employee.find( { ename: { $regex: "^A", $options: "i"}})
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  }
+]
+
+company> db.employee.find( { ename: { $regex: "r$", $options: "i"}})
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbd'),
+    eid: 9,
+    ename: 'Ivy Taylor',
+    designation: 'Salesman',
+    hiredate: ISODate('2019-08-17T00:00:00.000Z'),
+    salary: 13000,
+    hobbies: [ 'photography', 'reading' ],
+    department: 'Sales'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fbe'),
+    eid: 10,
+    ename: 'John Miller',
+    designation: 'Manager',
+    hiredate: ISODate('2020-12-18T00:00:00.000Z'),
+    salary: 16000,
+    hobbies: [ 'drawing', 'fishing' ],
+    department: 'Production'
+  }
+]
+
+----------------------------------------------------------------------
+List the all employees whose name containing "rank" string.
+-----------------------------------------------------------------------
+
+company> db.employee.find( { ename: /rank/}).comment("List the all employees whose name containing /rank/ string.")
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fba'),
+    eid: 6,
+    ename: 'Frank Brown',
+    designation: 'Developer',
+    hiredate: ISODate('2021-12-01T00:00:00.000Z'),
+    salary: 22000,
+    hobbies: [ 'gaming', 'reading' ],
+    department: 'IT'
+  }
+]
+
+-------------------------------------------------------------------------
+List the all employees whose names either start or end with “S”.
+-------------------------------------------------------------------------
+
+company> db.employee.find({ $or: [ { 'ename': { $regex: "^S", $options: "i" } }, { 'ename': { $regex: "S$", $options: "i" } }]
+ }).comment("List the all employees whose names either start or end with “S”.")
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb7'),
+    eid: 3,
+    ename: 'Charlie Adams',
+    designation: 'Manager',
+    hiredate: ISODate('2019-10-01T00:00:00.000Z'),
+    salary: 25000,
+    hobbies: [ 'traveling', 'music' ],
+    department: 'IT'
+  },
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb9'),
+    eid: 5,
+    ename: 'Eva Davis',
+    designation: 'Salesman',
+    hiredate: ISODate('2021-07-05T00:00:00.000Z'),
+    salary: 14000,
+    hobbies: [ 'reading', 'hiking' ],
+    department: 'Sales'
+  }
+]
+
+---------------------------------------------------------------
+List the names of employees whose department is not HR.
+---------------------------------------------------------------
+
+company> db.employee.find(
+... { 'department' : { $ne: 'HR' }},
+... { eid:1, ename:1, _id:0 }).comment("List the names of employees whose department is not HR.")
+[
+  { eid: 1, ename: 'Alice Smith' },
+  { eid: 2, ename: 'Bob Johnson' },
+  { eid: 3, ename: 'Charlie Adams' },
+  { eid: 4, ename: 'David Clark' },
+  { eid: 5, ename: 'Eva Davis' },
+  { eid: 6, ename: 'Frank Brown' },
+  { eid: 7, ename: 'Grace Wilson' },
+  { eid: 9, ename: 'Ivy Taylor' },
+  { eid: 10, ename: 'John Miller' }
+]
+
+---------------------------------------------------------------------
+List the number of employees working in sales department.
+----------------------------------------------------------------------
+
+company> db.employee.find(
+... { 'department' : 'Sales'}).count()
+4
+
+---------------------------------------------------------------------
+o) List the number of designations available in the EMP collections.
+---------------------------------------------------------------------
+
+company> db.employee.distinct("designation")
+[ 'Analyst', 'Developer', 'Manager', 'Salesman' ]
+
+------------------------------------------------------------------------
+List the eid,ename,salary of all employees whose salary in between 10000 to 20000.
+------------------------------------------------------------------------
+
+company> db.employee.find({
+... 'salary': {$lte: 20000},
+... 'salary': {$gte: 10000}},
+... {eid:1, ename:1, salary:1, _id:0})
+[
+  { eid: 1, ename: 'Alice Smith', salary: 15000 },
+  { eid: 2, ename: 'Bob Johnson', salary: 12000 },
+  { eid: 3, ename: 'Charlie Adams', salary: 25000 },
+  { eid: 4, ename: 'David Clark', salary: 18000 },
+  { eid: 5, ename: 'Eva Davis', salary: 14000 },
+  { eid: 6, ename: 'Frank Brown', salary: 22000 },
+  { eid: 7, ename: 'Grace Wilson', salary: 20000 },
+  { eid: 8, ename: 'Helen Lee', salary: 24000 },
+  { eid: 9, ename: 'Ivy Taylor', salary: 13000 },
+  { eid: 10, ename: 'John Miller', salary: 16000 }
+]
+
+--------------------------------------------------------------------
+q) List the eid,ename of all employees whose salary is gretter than or equal to 15000.
+---------------------------------------------------------------------
+
+company> db.employee.find({ 'salary': { $lte: 20000 }, 'salary': { $gte: 16000 } }, 
+{ eid: 1, ename: 1, salary: 1, _id: 0 }).comment("List the eid,ename,salary of all employees whose salary in between 10000 to 20000.")
+[
+  { eid: 3, ename: 'Charlie Adams', salary: 25000 },
+  { eid: 4, ename: 'David Clark', salary: 18000 },
+  { eid: 6, ename: 'Frank Brown', salary: 22000 },
+  { eid: 7, ename: 'Grace Wilson', salary: 20000 },
+  { eid: 8, ename: 'Helen Lee', salary: 24000 },
+  { eid: 10, ename: 'John Miller', salary: 16000 }
+] 
+
+--------------------------------------------------------------------
+q) List the eid,ename of all employees whose salary is gretter than or equal to 15000.
+---------------------------------------------------------------------
+
+company> db.employee.find({ 'salary': {$gte: 15000}}, {eid:1, ename:1,salary:1, _id:0}).comment("List the eid,
+ename of all employees whose salary is gretter than or equal to 15000.")
+[
+  { eid: 1, ename: 'Alice Smith', salary: 15000 },
+  { eid: 3, ename: 'Charlie Adams', salary: 25000 },
+  { eid: 4, ename: 'David Clark', salary: 18000 },
+  { eid: 6, ename: 'Frank Brown', salary: 22000 },
+  { eid: 7, ename: 'Grace Wilson', salary: 20000 },
+  { eid: 8, ename: 'Helen Lee', salary: 24000 },
+  { eid: 10, ename: 'John Miller', salary: 16000 }
+]
+
+--------------------------------------------------------------------------
+List details of employees whose department is Sales and salary is 10000.
+--------------------------------------------------------------------------
+
+company> db.employee.find({
+... $and: [
+... {'department':'Sales'},
+... {'salary':12000}]},
+... )
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  }
+]
+company> db.employee.find({ $and: [ { 'department': 'Sales' }, { 'salary': 12000 }] } ).comment
+("List details of employees whose department is Sal
+es and salary is 10000.")
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb6'),
+    eid: 2,
+    ename: 'Bob Johnson',
+    designation: 'Salesman',
+    hiredate: ISODate('2020-03-12T00:00:00.000Z'),
+    salary: 12000,
+    hobbies: [ 'swimming', 'reading' ],
+    department: 'Sales'
+  }
+]
+
+---------------------------------------------------------------------------
+List the names of employees those having reading and painting hobbies.
+---------------------------------------------------------------------------
+
+company> db.employee.find({ $and: [ { 'hobbies': 'reading' }, { 'hobbies': 'painting' }] }).comment
+("List the names of employees those having reading and painting hobbies.")
+[
+  {
+    _id: ObjectId('66fce3c80f6ddd95c2228fb5'),
+    eid: 1,
+    ename: 'Alice Smith',
+    designation: 'Analyst',
+    hiredate: ISODate('2021-06-15T00:00:00.000Z'),
+    salary: 15000,
+    hobbies: [ 'reading', 'painting' ],
+    department: 'Sales'
+  }
+]
+
+----------------------------------------------------------------------------
+List the first hobby of all employees from the employee collection.
+----------------------------------------------------------------------------
+
+company> db.employee.find( {"hobbies.0": {$exists:true}}, { ename: 1, "hobbies": { $slice: 1 }, _id: 0 }).comment
+("List the first hobby of all employees from the employee collection.")
+[
+  { ename: 'Alice Smith', hobbies: [ 'reading' ] },
+  { ename: 'Bob Johnson', hobbies: [ 'swimming' ] },
+  { ename: 'Charlie Adams', hobbies: [ 'traveling' ] },
+  { ename: 'David Clark', hobbies: [ 'painting' ] },
+  { ename: 'Eva Davis', hobbies: [ 'reading' ] },
+  { ename: 'Frank Brown', hobbies: [ 'gaming' ] },
+  { ename: 'Grace Wilson', hobbies: [ 'reading' ] },]
